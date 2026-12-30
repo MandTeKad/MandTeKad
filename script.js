@@ -101,48 +101,7 @@ document.querySelectorAll('.carousel-wrap').forEach(wrap => {
   }, {passive:true});
 });
 
-// ── STATS (stories page only) ─────────
-const FALLBACKS = {
-  crucible:  {chapters:'17',  words:'91,325',  updated:'Apr 2026'},
-  woe:       {chapters:'15',  words:'72,281',  updated:'Apr 2026'},
-  shadow:    {chapters:'21',  words:'100,335', updated:'Apr 2026'},
-  lightning: {chapters:'28',  words:'261,036', updated:'Apr 2026'},
-  frost:     {chapters:'8',   words:'50,241',  updated:'Jul 2025'},
-};
-function setEl(id, val) {
-  const el = document.getElementById(id);
-  if (el && val != null) el.textContent = val;
-}
-function applyStory(key, data) {
-  const fb = FALLBACKS[key] || {};
-  const d = data || {};
-  // All stories now use individual ch/w/upd elements
-  setEl(key+'-ch',  d.chapters || fb.chapters);
-  setEl(key+'-w',   d.words    || fb.words);
-  setEl(key+'-upd', d.updated  || fb.updated);
-  // Legacy meta element support (in case old HTML version still present)
-  const meta = document.getElementById(key+'-meta');
-  if (meta) {
-    const ch = d.chapters || fb.chapters;
-    const w  = d.words    || fb.words;
-    meta.textContent = ch && w ? ch + ' ch · ' + w + ' words · Active' : 'Active';
-  }
-}
-async function loadStats() {
-  const status = document.getElementById('liveStatus');
-  try {
-    const res = await fetch('stats.json', {cache:'no-cache', signal:AbortSignal.timeout(6000)});
-    if (!res.ok) throw new Error('fetch failed');
-    const json = await res.json();
-    Object.entries(json.stories || {}).forEach(([k,v]) => applyStory(k,v));
-    const date = json.fetched_at ? new Date(json.fetched_at).toLocaleDateString() : 'today';
-    if (status) status.textContent = `Live data · last updated ${date}`;
-  } catch {
-    Object.keys(FALLBACKS).forEach(k => applyStory(k, null));
-    if (status) status.textContent = 'Cached counts';
-  }
-}
-if (document.getElementById('liveStatus')) loadStats();
+// Story statistics are handled by stories.js.
 
 // ── WAR SEATS ─────────────────────────
 (function() {

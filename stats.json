@@ -1,30 +1,71 @@
 {
-  "fetched_at": "2026-12-29T16:21:28Z",
+  "schema_version": 2,
+  "checked_at": "2026-12-29",
   "stories": {
     "crucible": {
       "id": "14526896",
-      "title": "Crucible",
-      "fandom": "Star Wars"
+      "chapters": 33,
+      "words": 164127,
+      "source": "FanFiction.net",
+      "source_url": "https://www.fanfiction.net/s/14526896/33/Crucible",
+      "verified_at": "2026-12-29"
     },
     "woe": {
       "id": "14533340",
-      "title": "Woe to the Vanquished",
-      "fandom": "ASOIAF"
+      "chapters": 34,
+      "words": 198198,
+      "source": "FanFiction.net",
+      "source_url": "https://www.fanfiction.net/s/14533340/34/Woe-to-the-Vanquished",
+      "verified_at": "2026-12-29"
     },
-    "shadow": {
-      "id": "14455132",
-      "title": "Shadow and Lightning",
-      "fandom": "Harry Potter"
+    "storm": {
+      "id": "14600193",
+      "chapters": 7,
+      "words": 52428,
+      "source": "FanFiction.net",
+      "source_url": "https://www.fanfiction.net/s/14600193/7/Storm-and-Ichor",
+      "verified_at": "2026-12-29"
     },
     "lightning": {
       "id": "14414477",
-      "title": "Of Lightning and Blood",
-      "fandom": "Skyrim"
+      "chapters": 30,
+      "words": 284446,
+      "source": "FanFiction.net",
+      "source_url": "https://www.fanfiction.net/s/14414477/1/Of-Lightning-and-Blood",
+      "verified_at": "2026-12-29"
+    },
+    "shadow": {
+      "id": "14455132",
+      "chapters": 24,
+      "words": 110696,
+      "source": "FanFiction.net",
+      "source_url": "https://www.fanfiction.net/s/14455132/1/Shadow-and-Lightning",
+      "verified_at": "2026-12-29"
     },
     "frost": {
       "id": "14436816",
-      "title": "Frost and Death",
-      "fandom": "Danny Phantom"
+      "chapters": 11,
+      "words": 64000,
+      "words_approx": true,
+      "source": "FanFiction.net",
+      "source_url": "https://m.fanfiction.net/u/5242847/",
+      "verified_at": "2026-12-29"
+    },
+    "broken": {
+      "chapters": 9,
+      "words": 31000,
+      "words_approx": true,
+      "source": "SpaceBattles",
+      "source_url": "https://forums.spacebattles.com/threads/broken-flesh-enduring-spirit-warhammer-40k-dual-si-commissar-tech-priest-age-of-apostasy.1297695/page-3",
+      "verified_at": "2026-12-29"
+    },
+    "peace": {
+      "id": "14522262",
+      "chapters": 1,
+      "words": 1186,
+      "source": "FanFiction.net",
+      "source_url": "https://m.fanfiction.net/s/14522262/1/Peace-in-Death",
+      "verified_at": "2026-12-29"
     }
   }
 }
