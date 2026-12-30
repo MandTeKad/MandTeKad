@@ -32,6 +32,28 @@
   });
   document.querySelector('.catalog-controls').hidden = false;
 
+  const artFilter = document.getElementById('art-filter-select');
+  const artCollections = [...document.querySelectorAll('[data-art-collection]')];
+  if (artFilter) {
+    const updateArt = () => {
+      let shown = 0, active = 0;
+      artCollections.forEach(collection => {
+        collection.hidden = !!artFilter.value && artFilter.value !== collection.dataset.artCollection;
+        if (!collection.hidden) { active++; shown += collection.querySelectorAll('[data-gallery]').length; }
+      });
+      document.getElementById('art-count').textContent = shown + (shown === 1 ? ' piece' : ' pieces') + ' · ' + active + (active === 1 ? ' collection' : ' collections');
+    };
+    artFilter.addEventListener('change', updateArt);
+    document.querySelector('.art-filter').hidden = false;
+    document.querySelectorAll('[data-gallery-jump]').forEach(link => link.addEventListener('click', () => {
+      artFilter.value = link.dataset.galleryJump;
+      updateArt();
+    }));
+    const initial = location.hash.match(/^#art-(.+)$/);
+    if (initial && artCollections.some(c => c.dataset.artCollection === initial[1])) {
+      artFilter.value = initial[1]; updateArt();
+    }
+  }
   const dialog = document.getElementById('gallery-dialog');
   const full = document.getElementById('gallery-full');
   let previousFocus;
