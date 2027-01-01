@@ -109,7 +109,7 @@
    const file=picker.files[0];
    const data=await archiveData(file);
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');
-   if(digest!=='682114df1dd88f52cd2dbabe277f9d1fb9051f410820ceba1f680c73481804ba')throw Error();
+   if(digest!=='c3fe1b45244920a383fe38ef143d62585601e3b8802fb972d7a572081a80e9e1')throw Error();
    await show(data,true)
   }catch{message.textContent='Choose the current private ZIP from GitHub or the matching Author.sla file.'}
   finally{busy=false;picker.value=''}
