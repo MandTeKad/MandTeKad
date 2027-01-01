@@ -1,0 +1,1 @@
+const key=document.querySelector("#key"),eye=document.querySelector("#eye");eye.onclick=()=>{const reveal=key.type==="password";key.type=reveal?"text":"password";eye.setAttribute("aria-pressed",String(reveal));eye.setAttribute("aria-label",reveal?"Hide password":"Show password");key.focus()};
