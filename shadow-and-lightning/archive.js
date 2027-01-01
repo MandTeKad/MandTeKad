@@ -62,17 +62,56 @@
   }catch{message.textContent='Could not open this edition. Check your connection and try a recent browser.'}
   finally{busy=button.disabled=false;button.textContent='Open archive'}
  });
+ async function archiveData(file){
+  if(file.size>80000000)throw Error();
+  const data=new Uint8Array(await file.arrayBuffer()),v=new DataView(data.buffer);
+  const short=i=>v.getUint16(i,true),long=i=>v.getUint32(i,true);
+  if(long(0)!==0x04034b50)return data;
+  let end=data.length-22;
+  while(end>=Math.max(0,data.length-65557)&&long(end)!==0x06054b50)end--;
+  if(end<0||long(end)!==0x06054b50)throw Error();
+  const total=short(end+10);
+  if(total>10000)throw Error();
+  const parts=new Map(),decoder=new TextDecoder();
+  for(let index=0,at=long(end+16);index<total;index++){
+   if(long(at)!==0x02014b50)throw Error();
+   const size=short(at+28),method=short(at+10),count=long(at+20);
+   const name=decoder.decode(data.slice(at+46,at+46+size));
+   const match=name.match(/(?:^|\/)shadow-and-lightning\/Author\.sla\.part(0[0-5])$/);
+   if(match){
+    const offset=long(at+42);
+    if(parts.has(match[1])||long(offset)!==0x04034b50||count>2500000||long(at+24)>2250000)throw Error();
+    const start=offset+30+short(offset+26)+short(offset+28);
+    let part=data.slice(start,start+count);
+    if(method===8){
+     const stream=new Response(part).body.pipeThrough(new DecompressionStream('deflate-raw'));
+     const reader=stream.getReader(),chunks=[];let bytes=0;
+     while(true){
+      const {done,value}=await reader.read();if(done)break;
+      bytes+=value.length;if(bytes>2250000){await reader.cancel();throw Error()}
+      chunks.push(value)
+     }
+     part=new Uint8Array(await new Blob(chunks).arrayBuffer())
+    }else if(method!==0)throw Error();
+    if(part.length!==long(at+24))throw Error();
+    parts.set(match[1],part)
+   }
+   at+=46+size+short(at+30)+short(at+32)
+  }
+  if(parts.size!==6)throw Error();
+  return new Uint8Array(await new Blob([...parts.keys()].sort().map(id=>parts.get(id))).arrayBuffer())
+ }
+
  picker.addEventListener('change',async()=>{
   if(busy||active||!picker.files?.length)return;
   busy=true;message.textContent='Opening author edition…';
   try{
    const file=picker.files[0];
-   if(file.size>32000000)throw Error();
-   const data=new Uint8Array(await file.arrayBuffer());
+   const data=await archiveData(file);
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');
    if(digest!=='682114df1dd88f52cd2dbabe277f9d1fb9051f410820ceba1f680c73481804ba')throw Error();
    await show(data,true)
-  }catch{message.textContent='Choose the current Author.sla file for this edition.'}
+  }catch{message.textContent='Choose the current private ZIP from GitHub or the matching Author.sla file.'}
   finally{busy=false;picker.value=''}
  });
 })();
